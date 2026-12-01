@@ -30,8 +30,11 @@ export function ModernFooter() {
     {
       title: t("Légal", "Legal"),
       links: [
-        { name: t("Confidentialité", "Privacy"), href: "/privacy" },
-        { name: t("Conditions", "Terms"), href: "/terms" },
+        { name: t("Mentions légales", "Legal notice"), href: "/mentions-legales" },
+        { name: t("CGV", "Terms of sale"), href: "/cgv" },
+        { name: t("CGU", "Terms of use"), href: "/terms" },
+        { name: t("Confidentialité", "Privacy"), href: "/confidentialite" },
+        { name: t("Suppression de compte", "Account deletion"), href: "/suppression-compte" },
         { name: t("Cookies", "Cookies"), href: "/cookies" },
         { name: t("RGPD", "GDPR"), href: "/gdpr" }
       ]

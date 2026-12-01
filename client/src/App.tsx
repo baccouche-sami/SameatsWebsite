@@ -15,6 +15,9 @@ import PrivacyPage from "@/pages/privacy";
 import TermsPage from "@/pages/terms";
 import CookiesPage from "@/pages/cookies";
 import GDPRPage from "@/pages/gdpr";
+import LegalNoticePage from "@/pages/legal-notice";
+import CGVPage from "@/pages/cgv";
+import AccountDeletionPage from "@/pages/account-deletion";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -38,6 +41,10 @@ function Router() {
       <Route path="/terms" component={TermsPage} />
       <Route path="/cookies" component={CookiesPage} />
       <Route path="/gdpr" component={GDPRPage} />
+      <Route path="/confidentialite" component={PrivacyPage} />
+      <Route path="/mentions-legales" component={LegalNoticePage} />
+      <Route path="/cgv" component={CGVPage} />
+      <Route path="/suppression-compte" component={AccountDeletionPage} />
       
       <Route component={NotFound} />
     </Switch>

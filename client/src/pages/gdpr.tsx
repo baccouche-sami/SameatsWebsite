@@ -298,7 +298,7 @@ export default function GDPR() {
                 )}
               </p>
               <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
-                <p><strong>SAMEATS / Samkode IT Agency</strong></p>
+                <p><strong>SAMEATS / SAMKODE SAS</strong></p>
                 <p>{t("Email : privacy@sameats.fr", "Email: privacy@sameats.fr")}</p>
                 <p>{t("Téléphone : +33 7 58 23 19 96", "Phone: +33 7 58 23 19 96")}</p>
               </div>
