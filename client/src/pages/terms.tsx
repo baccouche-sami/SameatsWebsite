@@ -186,8 +186,8 @@ export default function Terms() {
               </h2>
               <p className="mb-4">
                 {t(
-                  "Tous les droits de propriété intellectuelle relatifs à SAMEATS, y compris mais sans s'y limiter, les logiciels, designs, logos et contenus, appartiennent à Samkode IT Agency.",
-                  "All intellectual property rights relating to SAMEATS, including but not limited to software, designs, logos, and content, belong to Samkode IT Agency."
+                  "Tous les droits de propriété intellectuelle relatifs à SAMEATS, y compris mais sans s'y limiter, les logiciels, designs, logos et contenus, appartiennent à SAMKODE SAS.",
+                  "All intellectual property rights relating to SAMEATS, including but not limited to software, designs, logos, and content, belong to SAMKODE SAS."
                 )}
               </p>
               <p>
@@ -204,8 +204,8 @@ export default function Terms() {
               </h2>
               <p className="mb-4">
                 {t(
-                  "Dans toute la mesure permise par la loi, SAMEATS et Samkode IT Agency ne seront pas responsables des dommages indirects, accessoires, spéciaux ou consécutifs.",
-                  "To the fullest extent permitted by law, SAMEATS and Samkode IT Agency will not be liable for indirect, incidental, special, or consequential damages."
+                  "Dans toute la mesure permise par la loi, SAMEATS et SAMKODE SAS ne seront pas responsables des dommages indirects, accessoires, spéciaux ou consécutifs.",
+                  "To the fullest extent permitted by law, SAMEATS and SAMKODE SAS will not be liable for indirect, incidental, special, or consequential damages."
                 )}
               </p>
               <p>
@@ -269,7 +269,7 @@ export default function Terms() {
                 )}
               </p>
               <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
-                <p><strong>SAMEATS / Samkode IT Agency</strong></p>
+                <p><strong>SAMEATS / SAMKODE SAS</strong></p>
                 <p>{t("Email : legal@sameats.fr", "Email: legal@sameats.fr")}</p>
                 <p>{t("Téléphone : +33 7 58 23 19 96", "Phone: +33 7 58 23 19 96")}</p>
               </div>

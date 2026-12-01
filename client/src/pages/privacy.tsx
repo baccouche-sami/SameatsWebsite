@@ -1,251 +1,181 @@
-import { ModernNavigation } from "@/components/modern-navigation";
-import { ModernFooter } from "@/components/modern-footer";
-import { SEOHead } from "@/components/seo-head";
-import { useLanguage } from "@/components/language-provider";
+import { LegalPage, Section, List, Mail, A, COMPANY } from "@/components/legal-page";
 
-export default function Privacy() {
-  const { t, language } = useLanguage();
+const rows: [string, string][] = [
+  [
+    "Compte et commande client",
+    "Nom, email, téléphone, identifiants de connexion, panier, commandes et historique : accès au compte, préparation, retrait ou livraison des repas.",
+  ],
+  [
+    "Livraison",
+    "Adresse et indications saisies. Si vous l’autorisez, votre position est utilisée une fois pour proposer une adresse ; aucun suivi en arrière-plan.",
+  ],
+  [
+    "Paiement",
+    "Montant, références et état du paiement ou du remboursement. Les données de carte sont saisies chez Stripe : SAMEATS ne stocke ni numéro complet ni cryptogramme.",
+  ],
+  [
+    "Fidélité et communications",
+    "Points, historique et préférences de communication. Les offres commerciales sont facultatives et distinctes des messages liés à la commande.",
+  ],
+  [
+    "Comptes professionnels (Manager)",
+    "Identité professionnelle, rôles, établissements et actions de gestion. Les imprimantes configurées reçoivent les informations des tickets.",
+  ],
+  [
+    "Fonctionnement et sécurité",
+    "Sessions, journaux techniques et données de connexion nécessaires à la sécurité et à la prévention de la fraude.",
+  ],
+];
 
+const retention: [string, string][] = [
+  ["Compte client, historique et fidélité", "Jusqu’à la suppression du compte, puis 3 ans après la dernière activité au plus."],
+  ["Prospection et préférences", "3 ans après le dernier contact ; la preuve du consentement est conservée pendant la même durée."],
+  ["Pièces comptables et factures", "10 ans (obligation légale), sous forme anonymisée lorsque c’est possible."],
+  ["Journaux d’envoi d’emails", "90 jours."],
+  ["Journaux techniques et de sécurité", "12 mois au plus."],
+  ["Sauvegardes chiffrées", "30 jours sur le serveur, 12 mois au plus hors serveur, par rotation automatique."],
+];
+
+function Table({ head, rows }: { head: [string, string]; rows: [string, string][] }) {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      <SEOHead
-        title={t(
-          "Politique de Confidentialité - SAMEATS",
-          "Privacy Policy - SAMEATS"
-        )}
-        description={t(
-          "Politique de confidentialité de SAMEATS. Découvrez comment nous protégeons vos données personnelles et respectons votre vie privée.",
-          "SAMEATS privacy policy. Learn how we protect your personal data and respect your privacy."
-        )}
-        keywords={t(
-          "politique confidentialité, protection données, vie privée, RGPD",
-          "privacy policy, data protection, privacy, GDPR"
-        )}
-      />
-      <ModernNavigation />
-      
-      <main className="container mx-auto px-4 py-16 max-w-4xl">
-        <div className="prose prose-lg max-w-none">
-          <h1 className="text-4xl font-bold text-center mb-12 text-[var(--foreground)]">
-            {t("Politique de Confidentialité", "Privacy Policy")}
-          </h1>
-          
-          <div className="space-y-8 text-[var(--foreground)]">
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("1. Introduction", "1. Introduction")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "SAMEATS, créé par Samkode IT Agency, s'engage à protéger votre vie privée et vos données personnelles. Cette politique de confidentialité explique comment nous collectons, utilisons et protégeons vos informations lorsque vous utilisez notre solution de commande en ligne pour restaurants.",
-                  "SAMEATS, created by Samkode IT Agency, is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, and protect your information when you use our online ordering solution for restaurants."
-                )}
-              </p>
-              <p>
-                {t(
-                  "En utilisant nos services, vous acceptez les pratiques décrites dans cette politique de confidentialité.",
-                  "By using our services, you agree to the practices described in this privacy policy."
-                )}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("2. Informations que nous collectons", "2. Information We Collect")}
-              </h2>
-              <h3 className="text-xl font-medium mb-3">
-                {t("2.1 Informations personnelles", "2.1 Personal Information")}
-              </h3>
-              <ul className="list-disc pl-6 mb-4 space-y-2">
-                <li>{t("Nom et prénom", "First and last name")}</li>
-                <li>{t("Adresse e-mail", "Email address")}</li>
-                <li>{t("Numéro de téléphone", "Phone number")}</li>
-                <li>{t("Adresse de livraison", "Delivery address")}</li>
-                <li>{t("Informations de paiement (traitées de manière sécurisée)", "Payment information (processed securely)")}</li>
-              </ul>
-              
-              <h3 className="text-xl font-medium mb-3">
-                {t("2.2 Informations techniques", "2.2 Technical Information")}
-              </h3>
-              <ul className="list-disc pl-6 mb-4 space-y-2">
-                <li>{t("Adresse IP", "IP address")}</li>
-                <li>{t("Type de navigateur et système d'exploitation", "Browser type and operating system")}</li>
-                <li>{t("Pages visitées et temps passé", "Pages visited and time spent")}</li>
-                <li>{t("Cookies et technologies similaires", "Cookies and similar technologies")}</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("3. Utilisation des informations", "3. How We Use Information")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "Nous utilisons vos informations pour :",
-                  "We use your information to:"
-                )}
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>{t("Traiter et livrer vos commandes", "Process and deliver your orders")}</li>
-                <li>{t("Communiquer avec vous concernant vos commandes", "Communicate with you about your orders")}</li>
-                <li>{t("Améliorer nos services et l'expérience utilisateur", "Improve our services and user experience")}</li>
-                <li>{t("Assurer la sécurité de nos services", "Ensure the security of our services")}</li>
-                <li>{t("Respecter nos obligations légales", "Comply with our legal obligations")}</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("4. Partage des informations", "4. Information Sharing")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "Nous ne vendons, n'échangeons ni ne louons vos informations personnelles à des tiers. Nous pouvons partager vos informations uniquement dans les cas suivants :",
-                  "We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following cases:"
-                )}
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>{t("Avec votre consentement explicite", "With your explicit consent")}</li>
-                <li>{t("Avec les restaurants pour traiter vos commandes", "With restaurants to process your orders")}</li>
-                <li>{t("Avec nos prestataires de services de paiement", "With our payment service providers")}</li>
-                <li>{t("Pour respecter des obligations légales", "To comply with legal obligations")}</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("5. Sécurité des données", "5. Data Security")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "Nous mettons en place des mesures de sécurité appropriées pour protéger vos données personnelles contre l'accès non autorisé, la modification, la divulgation ou la destruction.",
-                  "We implement appropriate security measures to protect your personal data against unauthorized access, modification, disclosure, or destruction."
-                )}
-              </p>
-              <p>
-                {t(
-                  "Ces mesures incluent le chiffrement SSL, des pare-feu, et des contrôles d'accès stricts.",
-                  "These measures include SSL encryption, firewalls, and strict access controls."
-                )}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("6. Vos droits", "6. Your Rights")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "Conformément au RGPD, vous avez les droits suivants :",
-                  "In accordance with GDPR, you have the following rights:"
-                )}
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>{t("Droit d'accès à vos données personnelles", "Right to access your personal data")}</li>
-                <li>{t("Droit de rectification de vos données", "Right to rectification of your data")}</li>
-                <li>{t("Droit à l'effacement de vos données", "Right to erasure of your data")}</li>
-                <li>{t("Droit à la limitation du traitement", "Right to restriction of processing")}</li>
-                <li>{t("Droit à la portabilité des données", "Right to data portability")}</li>
-                <li>{t("Droit d'opposition au traitement", "Right to object to processing")}</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("7. Conservation des données", "7. Data Retention")}
-              </h2>
-              <p>
-                {t(
-                  "Nous conservons vos données personnelles uniquement le temps nécessaire aux fins pour lesquelles elles ont été collectées, ou conformément aux obligations légales. Les données de commande sont conservées pendant 5 ans pour des raisons comptables et fiscales.",
-                  "We retain your personal data only for the time necessary for the purposes for which they were collected, or in accordance with legal obligations. Order data is retained for 5 years for accounting and tax reasons."
-                )}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("8. Cookies", "8. Cookies")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "Nous utilisons des cookies pour améliorer votre expérience sur notre site. Vous pouvez contrôler l'utilisation des cookies via les paramètres de votre navigateur.",
-                  "We use cookies to improve your experience on our site. You can control cookie usage through your browser settings."
-                )}
-              </p>
-              <p>
-                {t(
-                  "Pour plus d'informations, consultez notre politique sur les cookies.",
-                  "For more information, see our cookie policy."
-                )}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("9. Modifications de cette politique", "9. Changes to This Policy")}
-              </h2>
-              <p>
-                {t(
-                  "Nous nous réservons le droit de modifier cette politique de confidentialité à tout moment. Les modifications seront publiées sur cette page avec une date de mise à jour. Nous vous encourageons à consulter régulièrement cette politique.",
-                  "We reserve the right to modify this privacy policy at any time. Changes will be published on this page with an update date. We encourage you to regularly review this policy."
-                )}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("10. Hébergement et prestataires techniques", "10. Hosting and technical providers")}
-              </h2>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>{t(
-                  "Plateforme SAMEATS (app.sameats.fr) et ses bases de données : hébergées en France par OVHcloud.",
-                  "SAMEATS platform (app.sameats.fr) and its databases: hosted in France by OVHcloud."
-                )}</li>
-                <li>{t(
-                  "Site vitrine (www.sameats.fr) : hébergé par Vercel Inc.",
-                  "Marketing website (www.sameats.fr): hosted by Vercel Inc."
-                )}</li>
-                <li>{t(
-                  "Paiements : traités par Stripe ; SAMEATS ne reçoit ni ne conserve aucun numéro de carte bancaire.",
-                  "Payments: processed by Stripe; SAMEATS never receives or stores card numbers."
-                )}</li>
-                <li>{t(
-                  "Emails transactionnels et newsletter : envoyés via Brevo.",
-                  "Transactional emails and newsletter: sent via Brevo."
-                )}</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">
-                {t("11. Contact", "11. Contact")}
-              </h2>
-              <p className="mb-4">
-                {t(
-                  "Pour toute question concernant cette politique de confidentialité ou pour exercer vos droits, contactez-nous :",
-                  "For any questions about this privacy policy or to exercise your rights, contact us:"
-                )}
-              </p>
-              <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
-                <p><strong>SAMEATS / Samkode IT Agency</strong></p>
-                <p>{t("Email : privacy@sameats.fr", "Email: privacy@sameats.fr")}</p>
-                <p>{t("Téléphone : +33 7 58 23 19 96", "Phone: +33 7 58 23 19 96")}</p>
-              </div>
-            </section>
-
-            <div className="text-sm text-gray-600 dark:text-gray-400 mt-8 pt-8 border-t">
-              <p>
-                {t(
-                  "Dernière mise à jour : 15 janvier 2025",
-                  "Last updated: January 15, 2025"
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </main>
-      
-      <ModernFooter />
+    <div className="overflow-x-auto">
+      <table className="w-full text-left border-collapse">
+        <thead>
+          <tr className="border-b border-[var(--border)]">
+            <th className="py-2 pr-4 font-semibold">{head[0]}</th>
+            <th className="py-2 font-semibold">{head[1]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([a, b]) => (
+            <tr key={a} className="border-b border-[var(--border)] align-top">
+              <td className="py-2 pr-4 font-medium">{a}</td>
+              <td className="py-2">{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
+  );
+}
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage
+      title="Politique de confidentialité"
+      description="Comment SAMEATS et les restaurants utilisent vos données personnelles sur les sites et applications de commande SAMEATS et SAMEATS Manager."
+    >
+      <p>
+        Cette politique s’applique au site www.sameats.fr, à la plateforme app.sameats.fr, aux sites de commande des
+        restaurants hébergés par SAMEATS et aux applications SAMEATS et SAMEATS Manager.
+      </p>
+
+      <Section title="Qui est responsable ?">
+        <p>
+          SAMEATS est édité par <strong>{COMPANY.name}</strong>, {COMPANY.address} (SIRET {COMPANY.siret}).
+        </p>
+        <List
+          items={[
+            <>
+              Pour vos commandes, votre compte client et la fidélité, le <strong>restaurant</strong> auprès duquel vous
+              commandez est responsable du traitement. {COMPANY.name} agit pour son compte en tant que sous-traitant.
+              Les coordonnées du restaurant figurent sur son site de commande.
+            </>,
+            <>
+              Pour le site vitrine, les comptes professionnels, l’abonnement des restaurants et la sécurité de la
+              plateforme, <strong>{COMPANY.name}</strong> est responsable du traitement.
+            </>,
+          ]}
+        />
+        <p>
+          Contact pour vos données : <Mail to={COMPANY.privacy} />.
+        </p>
+      </Section>
+
+      <Section title="Les données utilisées">
+        <Table head={["Parcours", "Données et finalité"]} rows={rows} />
+      </Section>
+
+      <Section title="Bases légales">
+        <List
+          items={[
+            "Exécution du contrat : compte, commande, paiement, livraison, abonnement des restaurants.",
+            "Obligation légale : facturation et comptabilité.",
+            "Consentement : offres commerciales et géolocalisation, retirables à tout moment.",
+            "Intérêt légitime : sécurité du service, prévention de la fraude et amélioration de la plateforme.",
+          ]}
+        />
+        <p>
+          Sans les informations obligatoires (coordonnées, adresse de livraison), le restaurant ne peut pas traiter la
+          commande. La géolocalisation et les offres commerciales sont facultatives.
+        </p>
+      </Section>
+
+      <Section title="Destinataires et prestataires">
+        <p>
+          Le restaurant et son équipe autorisée, {COMPANY.name} pour le fonctionnement et l’assistance, et les
+          prestataires suivants, chacun pour ce qui le concerne :
+        </p>
+        <List
+          items={[
+            <><strong>OVHcloud</strong> (OVH SAS, France) : hébergement de la plateforme, des bases de données et des sauvegardes, dans l’Union européenne.</>,
+            <><strong>Stripe</strong> (Stripe Payments Europe, Irlande) : paiements, remboursements et prévention de la fraude.</>,
+            <><strong>Brevo</strong> (Sendinblue SAS, France) : envoi des emails et SMS liés aux commandes et au compte.</>,
+            <><strong>IGN — Géoplateforme</strong> (France) : recherche d’adresse, via le serveur SAMEATS.</>,
+            <><strong>Vercel</strong> (Vercel Inc., États-Unis) : hébergement du site vitrine www.sameats.fr uniquement.</>,
+            <><strong>Apple et Google</strong> : distribution des applications et, si vous les utilisez, Apple Pay et Google Pay.</>,
+          ]}
+        />
+        <p>
+          Lorsque des données sont transférées hors de l’Union européenne (Stripe, Vercel, Apple, Google), le transfert
+          est encadré par le cadre de protection des données UE–États-Unis ou par les clauses contractuelles types de
+          la Commission européenne. Vos données ne sont jamais vendues.
+        </p>
+      </Section>
+
+      <Section title="Durées de conservation">
+        <Table head={["Catégorie", "Durée"]} rows={retention} />
+      </Section>
+
+      <Section title="Vos droits">
+        <p>
+          Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données,
+          vous opposer à leur utilisation et retirer votre consentement à tout moment. Écrivez à{" "}
+          <Mail to={COMPANY.privacy} />. Une réponse vous est apportée sous un mois ; une vérification proportionnée de
+          votre identité peut être demandée. N’envoyez jamais de mot de passe ni de numéro de carte.
+        </p>
+        <p>
+          Pour fermer votre compte client, suivez la procédure de{" "}
+          <A href="/suppression-compte">suppression de compte</A>. Vous pouvez aussi saisir la{" "}
+          <A href="https://www.cnil.fr/fr/plaintes">CNIL</A>.
+        </p>
+      </Section>
+
+      <Section title="Sécurité et permissions des applications">
+        <List
+          items={[
+            "Les échanges sont chiffrés (HTTPS) et les accès professionnels sont limités par rôle et par établissement.",
+            "Localisation : facultative, uniquement pour proposer une adresse de livraison ; la saisie manuelle reste possible.",
+            "Caméra (iOS) : uniquement si vous choisissez de scanner une carte bancaire au paiement.",
+            "Bluetooth et réseau local (Manager) : uniquement pour les imprimantes de tickets configurées.",
+            "Notifications : suivi des commandes, désactivables dans les réglages de l’appareil.",
+          ]}
+        />
+      </Section>
+
+      <Section title="Cookies">
+        <p>
+          Les sites SAMEATS utilisent uniquement les cookies nécessaires à leur fonctionnement (session, panier,
+          langue). Voir la <A href="/cookies">politique cookies</A>.
+        </p>
+      </Section>
+
+      <Section title="Modifications">
+        <p>
+          Cette politique peut évoluer avec le service. La date de mise à jour figure en haut de page ; les changements
+          importants sont signalés dans les applications ou par email.
+        </p>
+      </Section>
+    </LegalPage>
   );
 }

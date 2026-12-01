@@ -30,8 +30,8 @@ export function ModernAbout() {
             
             <p className="text-xl text-[var(--text-secondary)] max-w-4xl mx-auto">
               {t(
-                "Née de 6+ années d'expérience dans l'industrie de la restauration et du fast-food, SAMEATS est la solution SaaS créée par Samkode IT Agency pour digitaliser et moderniser votre restaurant.",
-                "Born from 6+ years of experience in the restaurant and fast-food industry, SAMEATS is the SaaS solution created by Samkode IT Agency to digitize and modernize your restaurant."
+                "Née de 6+ années d'expérience dans l'industrie de la restauration et du fast-food, SAMEATS est la solution SaaS créée par SAMKODE pour digitaliser et moderniser votre restaurant.",
+                "Born from 6+ years of experience in the restaurant and fast-food industry, SAMEATS is the SaaS solution created by SAMKODE to digitize and modernize your restaurant."
               )}
             </p>
           </div>
@@ -201,13 +201,13 @@ export function ModernAbout() {
             </div>
             
             <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-4">
-              Samkode IT Agency
+              SAMKODE SAS
             </h3>
             
             <p className="text-[var(--text-secondary)] text-lg mb-6 max-w-2xl mx-auto">
               {t(
-                "Fondée par des professionnels ayant plus de 6 ans d'expérience dans l'industrie de la restauration et du fast-food, Samkode IT Agency comprend intimement les défis et opportunités de ce secteur.",
-                "Founded by professionals with over 6 years of experience in the restaurant and fast-food industry, Samkode IT Agency intimately understands the challenges and opportunities of this sector."
+                "Fondée par des professionnels ayant plus de 6 ans d'expérience dans l'industrie de la restauration et du fast-food, SAMKODE comprend intimement les défis et opportunités de ce secteur.",
+                "Founded by professionals with over 6 years of experience in the restaurant and fast-food industry, SAMKODE intimately understands the challenges and opportunities of this sector."
               )}
             </p>
             
