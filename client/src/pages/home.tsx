@@ -20,8 +20,8 @@ export default function Home() {
           "SAMEATS - Complete online ordering solution for restaurants"
         )}
         description={t(
-          "Digitalisez votre restaurant avec SAMEATS : site web, applications mobiles et back-office. 0% commission, installation 500€, support 24/7. Plus de 500 restaurants nous font confiance.",
-          "Digitize your restaurant with SAMEATS: website, mobile apps and back-office. 0% commission, €500 setup, 24/7 support. Over 500 restaurants trust us."
+          "Digitalisez votre restaurant avec SAMEATS : site web, applications mobiles et back-office. Abonnement dès 59 € TTC par mois, sans engagement. Plus de 500 restaurants nous font confiance.",
+          "Digitize your restaurant with SAMEATS: website, mobile apps and back-office. Subscription from €59 per month incl. VAT, no commitment. Over 500 restaurants trust us."
         )}
         keywords={t(
           "restaurant en ligne, commande restaurant, site web restaurant, application restaurant, digitalisation restaurant, sans commission",
