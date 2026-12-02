@@ -215,10 +215,9 @@ export function ModernQuoteSection() {
                         className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)] rounded-xl text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all"
                       >
                         <option value="">{t("Sélectionnez", "Select")}</option>
-                        <option value="69-99">€69 - €99</option>
-                        <option value="99-149">€99 - €149</option>
-                        <option value="149-199">€149 - €199</option>
-                        <option value="199+">€199+</option>
+                        <option value="starter">{t("Starter · 59 € TTC/mois", "Starter · €59/month incl. VAT")}</option>
+                        <option value="premium">{t("Premium · 89 € TTC/mois", "Premium · €89/month incl. VAT")}</option>
+                        <option value="unsure">{t("Je ne sais pas encore", "Not sure yet")}</option>
                       </select>
                     </div>
                     

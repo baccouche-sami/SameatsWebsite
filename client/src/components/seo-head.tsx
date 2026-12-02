@@ -152,9 +152,8 @@ export const generateProductSchema = (language: string) => ({
   },
   "offers": {
     "@type": "Offer",
-    "price": "69",
+    "price": "59",
     "priceCurrency": "EUR",
-    "priceValidUntil": "2025-12-31",
     "availability": "https://schema.org/InStock",
     "seller": {
       "@type": "Organization",

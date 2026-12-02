@@ -24,8 +24,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       ? 'SAMEATS - Solution de commande en ligne pour restaurants'
       : 'SAMEATS - Online ordering solution for restaurants';
     const description = language === 'fr'
-      ? 'Solution complète de commande en ligne pour restaurants : site web, apps mobiles, back-office. Installation 500€ + 1 mois gratuit.'
-      : 'Complete online ordering solution for restaurants: website, mobile apps, back-office. €500 setup + 1 month free.';
+      ? 'Solution complète de commande en ligne pour restaurants : site web, apps mobiles, back-office. Abonnement dès 59 € TTC par mois.'
+      : 'Complete online ordering solution for restaurants: website, mobile apps, back-office. Subscription from €59 per month incl. VAT.';
       
     document.title = title;
     const metaDescription = document.querySelector('meta[name="description"]') as HTMLMetaElement;

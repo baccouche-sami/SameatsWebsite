@@ -22,9 +22,8 @@ export default function CGVPage() {
       <Section title="2. Offres et prix">
         <List
           items={[
-            <><strong>Starter</strong> : 59 € HT par mois et par organisation cliente.</>,
-            <><strong>Premium</strong> : 79 € HT par mois et par organisation cliente.</>,
-            <><strong>Frais d’installation</strong> : 500 € HT, facturés une seule fois lors de la première souscription.</>,
+            <><strong>Starter</strong> : 59 € TTC par mois (49,17 € HT) et par organisation cliente.</>,
+            <><strong>Premium</strong> : 89 € TTC par mois (74,17 € HT) et par organisation cliente.</>,
             <>
               <strong>Commission</strong> : 1 % HT du montant TTC de chaque commande payée en ligne par carte, Apple Pay
               ou Google Pay sur le compte de paiement du Client. Aucune commission n’est perçue sur les commandes payées
@@ -33,7 +32,7 @@ export default function CGVPage() {
           ]}
         />
         <p>
-          Les prix sont exprimés hors taxes. La TVA au taux en vigueur (20 % en France métropolitaine) s’y ajoute. Le
+          Les prix d’abonnement sont indiqués TTC, avec la TVA au taux de 20 % applicable en France métropolitaine ; le montant HT est indiqué entre parenthèses. La commission est exprimée hors taxes et la TVA au taux en vigueur s’y ajoute. Le
           contenu de chaque offre est décrit sur la page <A href="/pricing">Tarifs</A>. SAMKODE peut faire évoluer ses
           prix ; toute hausse est notifiée au moins 30 jours avant son application et permet au Client de résilier
           avant cette date.
@@ -136,8 +135,7 @@ export default function CGVPage() {
       <Section title="10. Résiliation">
         <p>
           Le Client peut résilier son abonnement à tout moment depuis son espace de facturation. La résiliation prend
-          effet à la fin de la période mensuelle en cours ; le mois commencé reste dû et les frais d’installation ne
-          sont pas remboursables.
+          effet à la fin de la période mensuelle en cours ; le mois commencé reste dû.
         </p>
         <p>
           En cas de manquement grave de l’une des parties, non réparé dans les 15 jours suivant une mise en demeure par

@@ -1,89 +1,62 @@
-import { useState } from "react";
 import { Link } from "wouter";
 import { useLanguage } from "./language-provider";
 
 export function ModernPricingSection() {
   const { t } = useLanguage();
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
-
+  // Grille SAMEATS du 2 décembre 2026 : prix TTC, TVA de 20 % incluse.
   const plans = [
     {
       name: t("Starter", "Starter"),
-      description: t("Parfait pour commencer", "Perfect to get started"),
-      monthlyPrice: 69,
-      yearlyPrice: 59,
-      setupFee: 500,
+      description: t("Pour lancer la commande en ligne", "To launch online ordering"),
+      price: "59",
+      priceExclVat: "49,17",
       features: [
         t("Site web de commande", "Ordering website"),
-        t("1 application mobile", "1 mobile app"),
-        t("Back-office basique", "Basic back-office"),
-        t("Support par email", "Email support"),
-        t("Analytics de base", "Basic analytics"),
+        t("1 application mobile client", "1 customer mobile app"),
+        t("Back-office de gestion", "Management back-office"),
+        t("Paiement en ligne : carte, Apple Pay, Google Pay", "Online payment: card, Apple Pay, Google Pay"),
+        t("1 établissement", "1 location"),
         t("Jusqu'à 100 commandes/mois", "Up to 100 orders/month")
       ],
       highlighted: false,
       gradient: "from-blue-500 to-cyan-400"
     },
     {
-      name: t("Professional", "Professional"),
-      description: t("Le plus populaire", "Most popular"),
-      monthlyPrice: 119,
-      yearlyPrice: 99,
-      setupFee: 500,
+      name: t("Premium", "Premium"),
+      description: t("Pour fidéliser et développer vos ventes", "To build loyalty and grow sales"),
+      price: "89",
+      priceExclVat: "74,17",
       features: [
         t("Tout du plan Starter", "Everything in Starter"),
-        t("2 applications mobiles", "2 mobile apps"),
-        t("Back-office avancé", "Advanced back-office"),
-        t("Support prioritaire", "Priority support"),
-        t("Analytics avancées", "Advanced analytics"),
+        t("2 applications mobiles client", "2 customer mobile apps"),
         t("Programme de fidélité", "Loyalty program"),
-        t("Notifications push", "Push notifications"),
         t("Commandes illimitées", "Unlimited orders")
       ],
       highlighted: true,
       gradient: "from-orange-500 to-pink-500"
-    },
-    {
-      name: t("Enterprise", "Enterprise"),
-      description: t("Pour les grandes entreprises", "For large businesses"),
-      monthlyPrice: 199,
-      yearlyPrice: 169,
-      setupFee: 500,
-      features: [
-        t("Tout du plan Professional", "Everything in Professional"),
-        t("Applications illimitées", "Unlimited apps"),
-        t("Multi-établissements", "Multi-location"),
-        t("Support dédié 24/7", "Dedicated 24/7 support"),
-        t("API personnalisée", "Custom API"),
-        t("Intégrations sur mesure", "Custom integrations"),
-        t("Formation personnalisée", "Personal training"),
-        t("Manager de compte dédié", "Dedicated account manager")
-      ],
-      highlighted: false,
-      gradient: "from-purple-500 to-indigo-500"
     }
   ];
 
   const faqs = [
     {
+      question: t("Les prix sont-ils TTC ?", "Do prices include VAT?"),
+      answer: t(
+        "Oui : 59 € ou 89 € TTC par mois, TVA de 20 % incluse (soit 49,17 € ou 74,17 € HT). Sans engagement au-delà du mois commencé.",
+        "Yes: €59 or €89 per month including 20% VAT (€49.17 or €74.17 excl. VAT). No commitment beyond the current month."
+      )
+    },
+    {
       question: t("Y a-t-il des commissions sur les ventes ?", "Are there any commissions on sales?"),
       answer: t(
-        "Non, aucune commission ! Vous gardez 100% de vos revenus. Nous ne prenons que l'abonnement mensuel.",
-        "No commission at all! You keep 100% of your revenue. We only charge the monthly subscription."
+        "Seulement 1 % HT sur les commandes payées en ligne. Aucune commission sur les commandes payées sur place ou en espèces. Les frais du prestataire de paiement restent à votre charge.",
+        "Only 1% (excl. VAT) on orders paid online. No commission on orders paid on site or in cash. Payment provider fees remain yours."
       )
     },
     {
       question: t("Puis-je changer de plan à tout moment ?", "Can I change plans anytime?"),
       answer: t(
-        "Oui, vous pouvez upgrader ou downgrader votre plan à tout moment depuis votre tableau de bord.",
-        "Yes, you can upgrade or downgrade your plan anytime from your dashboard."
-      )
-    },
-    {
-      question: t("Qu'est-ce qui est inclus dans les frais d'installation ?", "What's included in the setup fee?"),
-      answer: t(
-        "L'installation inclut : configuration complète, formation de votre équipe, migration des données et personnalisation de votre marque.",
-        "Setup includes: complete configuration, team training, data migration and brand customization."
+        "Oui, vous pouvez passer de Starter à Premium, ou l'inverse, depuis votre espace d'administration.",
+        "Yes, you can switch between Starter and Premium from your admin area."
       )
     }
   ];
@@ -115,41 +88,14 @@ export function ModernPricingSection() {
           
           <p className="text-xl text-[var(--text-secondary)] max-w-3xl mx-auto mb-8">
             {t(
-              "Choisissez le plan qui correspond à vos besoins. Aucune commission, aucun frais caché.",
-              "Choose the plan that fits your needs. No commission, no hidden fees."
+              "Choisissez le plan qui correspond à vos besoins. Prix TTC, sans engagement, sans frais caché.",
+              "Choose the plan that fits your needs. VAT included, no commitment, no hidden fees."
             )}
           </p>
-
-          {/* Billing Toggle */}
-          <div className="inline-flex items-center p-1 bg-[var(--surface)] border border-[var(--border)] rounded-xl">
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-6 py-2 text-sm font-medium rounded-lg transition-all ${
-                billingCycle === 'monthly'
-                  ? 'bg-[var(--primary)] text-white'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {t("Mensuel", "Monthly")}
-            </button>
-            <button
-              onClick={() => setBillingCycle('yearly')}
-              className={`px-6 py-2 text-sm font-medium rounded-lg transition-all relative ${
-                billingCycle === 'yearly'
-                  ? 'bg-[var(--primary)] text-white'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {t("Annuel", "Yearly")}
-              <span className="absolute -top-2 -right-2 bg-[var(--success)] text-white text-xs px-2 py-1 rounded-full">
-                -15%
-              </span>
-            </button>
-          </div>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 max-w-4xl mx-auto">
           {plans.map((plan, index) => (
             <div
               key={index}
@@ -189,19 +135,17 @@ export function ModernPricingSection() {
                 <div className="relative mb-8">
                   <div className="flex items-baseline mb-2">
                     <span className="text-4xl font-bold gradient-text-modern">
-                      €{billingCycle === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice}
+                      {plan.price} €
                     </span>
                     <span className="text-[var(--text-secondary)] ml-2">
-                      {t("HT / mois", "excl. VAT / month")}
+                      {t("TTC / mois", "incl. VAT / month")}
                     </span>
                   </div>
-                  {billingCycle === 'yearly' && (
-                    <div className="text-sm text-[var(--success)]">
-                      {t("Économisez", "Save")} €{(plan.monthlyPrice - plan.yearlyPrice) * 12}/an
-                    </div>
-                  )}
+                  <div className="text-sm text-[var(--text-muted)]">
+                    {t(`soit ${plan.priceExclVat} € HT`, `i.e. €${plan.priceExclVat.replace(",", ".")} excl. VAT`)}
+                  </div>
                   <div className="text-sm text-[var(--text-muted)] mt-2">
-                    + €{plan.setupFee} {t("HT de frais d'installation unique", "one-time setup fee, excl. VAT")}
+                    {t("+ 1 % HT sur les commandes payées en ligne", "+ 1% excl. VAT on orders paid online")}
                   </div>
                 </div>
 
