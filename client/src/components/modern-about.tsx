@@ -94,9 +94,9 @@ export function ModernAbout() {
               <div className="grid grid-cols-2 gap-6">
                 {[
                   { value: "6+", label: t("Années d'expérience", "Years of experience"), icon: "fas fa-calendar-alt" },
-                  { value: "15+", label: t("Restaurants clients", "Restaurant clients"), icon: "fas fa-store" },
-                  { value: "3", label: t("Pays", "Countries"), icon: "fas fa-globe" },
-                  { value: "98%", label: t("Satisfaction", "Satisfaction"), icon: "fas fa-heart" }
+                  { value: t("Mensuel", "Monthly"), label: t("Sans engagement", "No commitment"), icon: "fas fa-calendar-check" },
+                  { value: "iOS & Android", label: t("Apps à votre marque", "Your branded apps"), icon: "fas fa-mobile-alt" },
+                  { value: "Stripe", label: t("Paiement sécurisé", "Secure payment"), icon: "fas fa-lock" }
                 ].map((stat, index) => (
                   <div key={index} className="text-center">
                     <div className="w-12 h-12 bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] rounded-xl flex items-center justify-center mx-auto mb-3">

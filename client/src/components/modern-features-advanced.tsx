@@ -72,29 +72,29 @@ export function ModernFeaturesAdvanced() {
       icon: "fas fa-truck",
       title: t("Livraison Intelligente", "Smart Delivery"),
       description: t("Optimisation automatique des trajets et suivi en temps réel", "Automatic route optimization and real-time tracking"),
-      metric: "90%",
-      metricLabel: t("plus rapide", "faster")
+      metric: t("Direct", "Live"),
+      metricLabel: t("suivi en temps réel", "real-time tracking")
     },
     {
       icon: "fas fa-credit-card", 
       title: t("Paiements Sécurisés", "Secure Payments"),
-      description: t("Intégration complète avec tous les moyens de paiement", "Complete integration with all payment methods"),
-      metric: "100%",
-      metricLabel: t("sécurisé", "secure")
+      description: t("Carte bancaire, Apple Pay et Google Pay, encaissés via Stripe", "Card, Apple Pay and Google Pay, processed by Stripe"),
+      metric: "Stripe",
+      metricLabel: t("paiement sécurisé", "secure payment")
     },
     {
       icon: "fas fa-users",
       title: t("Fidélisation Client", "Customer Loyalty"),
       description: t("Programme de fidélité et marketing automatisé", "Loyalty program and automated marketing"),
-      metric: "+65%",
-      metricLabel: t("rétention", "retention")
+      metric: "Premium",
+      metricLabel: t("inclus dans l'offre", "included in the plan")
     },
     {
       icon: "fas fa-cog",
       title: t("Intégrations", "Integrations"),
       description: t("Connectez vos outils favoris et automatisez votre workflow", "Connect your favorite tools and automate your workflow"),
-      metric: "50+",
-      metricLabel: t("intégrations", "integrations")
+      metric: t("Sur mesure", "Custom"),
+      metricLabel: t("sur demande", "on request")
     }
   ];
 
@@ -256,7 +256,6 @@ export function ModernFeaturesAdvanced() {
           <div className="flex flex-wrap items-center justify-center gap-8 opacity-60">
             {[
               { icon: "fab fa-stripe", name: "Stripe" },
-              { icon: "fab fa-paypal", name: "PayPal" },
               { icon: "fas fa-envelope", name: "Email" },
               { icon: "fab fa-whatsapp", name: "WhatsApp" },
               { icon: "fab fa-facebook", name: "Facebook" },

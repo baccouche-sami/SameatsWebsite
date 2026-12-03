@@ -174,10 +174,10 @@ export function ModernClientGallery() {
         {/* Stats Section */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
-            { value: "15+", label: t("Restaurants clients", "Restaurant clients"), icon: "fas fa-store" },
-            { value: "3", label: t("Pays actifs", "Active countries"), icon: "fas fa-globe" },
-            { value: "50K+", label: t("Commandes traitées", "Orders processed"), icon: "fas fa-shopping-cart" },
-            { value: "98%", label: t("Satisfaction client", "Client satisfaction"), icon: "fas fa-heart" }
+            { value: "59 €", label: t("TTC par mois, dès", "Per month incl. VAT, from"), icon: "fas fa-tag" },
+            { value: "0 %", label: t("Commission sur place", "Commission in store"), icon: "fas fa-percent" },
+            { value: "iOS & Android", label: t("Apps à votre marque", "Your branded apps"), icon: "fas fa-mobile-alt" },
+            { value: "Stripe", label: t("Paiement sécurisé", "Secure payment"), icon: "fas fa-lock" }
           ].map((stat, index) => (
             <div
               key={index}
