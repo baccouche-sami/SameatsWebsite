@@ -49,16 +49,16 @@ export function ClientsPage() {
             
             <p className="text-xl text-[var(--text-secondary)] max-w-4xl mx-auto mb-8">
               {t(
-                "Plus de 15 restaurants dans 3 pays font confiance à SAMEATS pour digitaliser leur business. Découvrez leurs histoires de succès et leurs retours d'expérience.",
-                "More than 15 restaurants in 3 countries trust SAMEATS to digitize their business. Discover their success stories and feedback."
+                "Pizzerias, grills, food courts : ces restaurants ont choisi SAMEATS pour digitaliser leur activité. Découvrez leurs retours d'expérience.",
+                "Pizzerias, grills, food courts: these restaurants chose SAMEATS to digitize their business. Discover their feedback."
               )}
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
               {[
-                { value: "15+", label: t("Restaurants clients", "Restaurant clients"), icon: "fas fa-store" },
-                { value: "3", label: t("Pays", "Countries"), icon: "fas fa-globe" },
-                { value: "98%", label: t("Satisfaction", "Satisfaction"), icon: "fas fa-heart" }
+                { value: "59 €", label: t("TTC par mois, dès", "Per month incl. VAT, from"), icon: "fas fa-tag" },
+                { value: "0 %", label: t("Commission sur place", "Commission in store"), icon: "fas fa-percent" },
+                { value: t("Mensuel", "Monthly"), label: t("Sans engagement", "No commitment"), icon: "fas fa-calendar-check" }
               ].map((stat, index) => (
                 <div key={index} className="modern-card p-6 text-center">
                   <div className="w-12 h-12 bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] rounded-xl flex items-center justify-center mx-auto mb-3">
@@ -107,27 +107,19 @@ export function ClientsPage() {
             {[
               {
                 title: t("T9 Foodies & Grill", "T9 Foodies & Grill"),
-                subtitle: t("Augmentation de 45% des ventes", "45% sales increase"),
+                subtitle: t("Commande en ligne et application mobile", "Online ordering and mobile app"),
                 description: t(
                   "Grâce à l'application mobile SAMEATS, T9 Foodies & Grill a vu ses commandes en ligne exploser.",
                   "Thanks to the SAMEATS mobile app, T9 Foodies & Grill saw their online orders explode."
-                ),
-                metrics: [
-                  { label: t("Ventes", "Sales"), value: "+45%" },
-                  { label: t("Commandes", "Orders"), value: "2,500/mois" }
-                ]
+                )
               },
               {
                 title: t("Campus Food Court", "Campus Food Court"),
-                subtitle: t("Gestion centralisée de 8 points de vente", "Centralized management of 8 outlets"),
+                subtitle: t("Gestion centralisée des points de vente", "Centralized management of outlets"),
                 description: t(
                   "Une seule plateforme pour gérer tous les points de vente du food court universitaire.",
                   "One platform to manage all university food court outlets."
-                ),
-                metrics: [
-                  { label: t("Efficacité", "Efficiency"), value: "+60%" },
-                  { label: t("Points de vente", "Outlets"), value: "8" }
-                ]
+                )
               },
               {
                 title: t("Patroné Forno", "Patroné Forno"),
@@ -135,11 +127,7 @@ export function ClientsPage() {
                 description: t(
                   "Modernisation réussie tout en préservant l'authenticité italienne.",
                   "Successful modernization while preserving Italian authenticity."
-                ),
-                metrics: [
-                  { label: t("Croissance", "Growth"), value: "+52%" },
-                  { label: t("Fidélité", "Loyalty"), value: "85%" }
-                ]
+                )
               }
             ].map((story, index) => (
               <div
@@ -159,19 +147,7 @@ export function ClientsPage() {
                 <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">
                   {story.description}
                 </p>
-                
-                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[var(--border)]">
-                  {story.metrics.map((metric, idx) => (
-                    <div key={idx} className="text-center">
-                      <div className="text-lg font-bold gradient-text-modern">
-                        {metric.value}
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)]">
-                        {metric.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+
               </div>
             ))}
           </div>

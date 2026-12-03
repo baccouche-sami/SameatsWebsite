@@ -13,16 +13,9 @@ export function ModernTestimonials() {
       location: t("Vitry-sur-Seine", "Vitry-sur-Seine"),
       avatar: "AB",
       quote: t(
-        "SAMEATS a complètement transformé notre façon de gérer les commandes. Nos ventes ont augmenté de 45% en seulement 3 mois. L'interface est intuitive et nos clients adorent l'application mobile.",
-        "SAMEATS completely transformed how we manage orders. Our sales increased by 45% in just 3 months. The interface is intuitive and our customers love the mobile app."
+        "SAMEATS a complètement transformé notre façon de gérer les commandes. L'interface est intuitive et nos clients adorent l'application mobile.",
+        "SAMEATS completely transformed how we manage orders. The interface is intuitive and our customers love the mobile app."
       ),
-      rating: 5,
-      metrics: {
-        growth: "+45%",
-        metric: t("de ventes", "sales increase"),
-        orders: "2,500+",
-        period: t("commandes/mois", "orders/month")
-      },
       website: "https://www.t9-restaurant.fr/"
     },
     {
@@ -35,13 +28,6 @@ export function ModernTestimonials() {
         "La solution SAMEATS nous a permis de centraliser tous nos points de vente en un seul système. Le support client est exceptionnel et l'équipe est toujours disponible pour nous aider.",
         "The SAMEATS solution allowed us to centralize all our points of sale in one system. Customer support is exceptional and the team is always available to help us."
       ),
-      rating: 5,
-      metrics: {
-        growth: "+60%",
-        metric: t("d'efficacité", "efficiency"),
-        orders: "4,200+",
-        period: t("commandes/mois", "orders/month")
-      },
       website: "https://www.campusfoodcourt.fr/"
     },
     {
@@ -54,13 +40,6 @@ export function ModernTestimonials() {
         "En tant que pizzeria traditionnelle, nous avions besoin d'une solution moderne qui respecte notre authenticité. SAMEATS a parfaitement répondu à nos attentes avec un design élégant.",
         "As a traditional pizzeria, we needed a modern solution that respects our authenticity. SAMEATS perfectly met our expectations with an elegant design."
       ),
-      rating: 5,
-      metrics: {
-        growth: "+52%",
-        metric: t("de croissance", "growth"),
-        orders: "3,100+",
-        period: t("commandes/mois", "orders/month")
-      },
       website: "https://www.patroneforno.fr/"
     },
     {
@@ -73,13 +52,6 @@ export function ModernTestimonials() {
         "SAMEATS nous a aidés à préserver nos traditions tout en nous modernisant. Nos clients peuvent maintenant commander facilement tout en gardant l'essence de notre restaurant traditionnel.",
         "SAMEATS helped us preserve our traditions while modernizing. Our customers can now order easily while keeping the essence of our traditional restaurant."
       ),
-      rating: 5,
-      metrics: {
-        growth: "+35%",
-        metric: t("de fidélisation", "customer retention"),
-        orders: "2,800+",
-        period: t("commandes/mois", "orders/month")
-      },
       website: "https://www.sidibou-lemans.fr/"
     },
     {
@@ -92,13 +64,6 @@ export function ModernTestimonials() {
         "La solution complète dont nous avions besoin. Nos clients adorent commander via l'app et notre chiffre d'affaires a vraiment décollé !",
         "The complete solution we needed. Our customers love ordering through the app and our revenue has really taken off!"
       ),
-      rating: 5,
-      metrics: {
-        growth: "+38%",
-        metric: t("de satisfaction client", "customer satisfaction"),
-        orders: "1,800+",
-        period: t("commandes/mois", "orders/month")
-      },
       website: "https://www.firstpizza60.fr/"
     },
     {
@@ -111,13 +76,6 @@ export function ModernTestimonials() {
         "SAMEATS nous a permis d'atteindre une clientèle internationale avec notre cuisine du monde. Les fonctionnalités multilingues sont parfaites !",
         "SAMEATS allowed us to reach an international clientele with our world cuisine. The multilingual features are perfect!"
       ),
-      rating: 5,
-      metrics: {
-        growth: "+28%",
-        metric: t("de nouveaux clients", "new customers"),
-        orders: "1,900+",
-        period: t("commandes/mois", "orders/month")
-      },
       website: "https://www.worldfood-75.fr/"
     }
   ];
@@ -163,13 +121,6 @@ export function ModernTestimonials() {
               <blockquote className="text-xl md:text-2xl text-[var(--text-primary)] leading-relaxed italic mb-8">
                 {testimonials[currentTestimonial].quote}
               </blockquote>
-              
-              {/* Rating */}
-              <div className="flex justify-center mb-6">
-                {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                  <i key={i} className="fas fa-star text-[var(--accent)] text-xl mx-1"></i>
-                ))}
-              </div>
             </div>
 
             {/* Author Info */}
@@ -190,26 +141,6 @@ export function ModernTestimonials() {
                   <p className="text-[var(--primary)] font-medium text-sm">
                     {testimonials[currentTestimonial].restaurant}
                   </p>
-                </div>
-              </div>
-
-              {/* Metrics */}
-              <div className="flex space-x-8">
-                <div className="text-center">
-                  <div className="text-2xl font-bold gradient-text-modern">
-                    {testimonials[currentTestimonial].metrics.growth}
-                  </div>
-                  <div className="text-sm text-[var(--text-muted)]">
-                    {testimonials[currentTestimonial].metrics.metric}
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-[var(--primary)]">
-                    {testimonials[currentTestimonial].metrics.orders}
-                  </div>
-                  <div className="text-sm text-[var(--text-muted)]">
-                    {testimonials[currentTestimonial].metrics.period}
-                  </div>
                 </div>
               </div>
             </div>
@@ -261,57 +192,13 @@ export function ModernTestimonials() {
                     {testimonial.restaurant}
                   </p>
                 </div>
-                <div className="flex">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <i key={i} className="fas fa-star text-[var(--accent)] text-xs"></i>
-                  ))}
-                </div>
               </div>
               
               <blockquote className="text-sm text-[var(--text-primary)] italic leading-relaxed mb-4 line-clamp-3">
                 "{testimonial.quote}"
               </blockquote>
-              
-              <div className="flex justify-between pt-4 border-t border-[var(--border)]">
-                <div className="text-center">
-                  <div className="text-lg font-bold gradient-text-modern">
-                    {testimonial.metrics.growth}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {testimonial.metrics.metric}
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-lg font-bold text-[var(--primary)]">
-                    {testimonial.metrics.orders}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {testimonial.metrics.period}
-                  </div>
-                </div>
-              </div>
             </div>
           ))}
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="text-center animate-fade-in-up" style={{ animationDelay: "600ms" }}>
-          <div className="inline-flex flex-wrap items-center justify-center gap-8 px-8 py-4 bg-[var(--background)]/80 backdrop-blur-sm border border-[var(--border)] rounded-2xl">
-            <div className="flex items-center text-sm text-[var(--text-secondary)]">
-              <i className="fas fa-shield-check text-[var(--success)] mr-2"></i>
-              <span>{t("Témoignages vérifiés", "Verified testimonials")}</span>
-            </div>
-            <div className="w-px h-4 bg-[var(--border)]"></div>
-            <div className="flex items-center text-sm text-[var(--text-secondary)]">
-              <i className="fas fa-users text-[var(--primary)] mr-2"></i>
-              <span>{t("15+ restaurants satisfaits", "15+ satisfied restaurants")}</span>
-            </div>
-            <div className="w-px h-4 bg-[var(--border)]"></div>
-            <div className="flex items-center text-sm text-[var(--text-secondary)]">
-              <i className="fas fa-star text-[var(--accent)] mr-2"></i>
-              <span>{t("4.9/5 satisfaction moyenne", "4.9/5 average satisfaction")}</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>

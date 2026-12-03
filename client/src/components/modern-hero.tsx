@@ -26,10 +26,10 @@ export function ModernHero() {
   ];
 
   const stats = [
-    { number: "15+", label: t("Restaurants", "Restaurants") },
-    { number: "3", label: t("Pays", "Countries") },
-    { number: "98%", label: t("Satisfaction", "Satisfaction") },
-    { number: "24/7", label: t("Support", "Support") }
+    { number: "59 €", label: t("TTC par mois, dès", "Per month incl. VAT, from") },
+    { number: t("Mensuel", "Monthly"), label: t("Sans engagement", "No commitment") },
+    { number: "Apps", label: t("iOS et Android à votre marque", "Branded iOS and Android") },
+    { number: "Stripe", label: t("Paiement sécurisé", "Secure payment") }
   ];
 
   return (

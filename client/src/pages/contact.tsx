@@ -231,10 +231,10 @@ export default function Contact() {
             {/* Quick Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
               {[
-                { value: '<2h', label: t('Temps de réponse', 'Response time') },
-                { value: '15+', label: t('Restaurants clients', 'Client restaurants') },
-                { value: '24/7', label: t('Support technique', 'Technical support') },
-                { value: '98%', label: t('Satisfaction', 'Satisfaction') }
+                { value: t('Gratuite', 'Free'), label: t('Démonstration', 'Demo') },
+                { value: '59 €', label: t('TTC par mois, dès', 'Per month incl. VAT, from') },
+                { value: t('Mensuel', 'Monthly'), label: t('Sans engagement', 'No commitment') },
+                { value: '0 %', label: t('Commission sur place', 'Commission in store') }
               ].map((stat, index) => (
                 <div key={index} className="text-center p-2">
                   <div className="text-xl sm:text-2xl lg:text-3xl font-bold gradient-text-modern mb-1">

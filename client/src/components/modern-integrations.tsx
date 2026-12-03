@@ -59,7 +59,6 @@ export function ModernIntegrations() {
         { name: "Stripe", logo: "fab fa-stripe", type: "Paiement en ligne" },
         { name: "Adyen", logo: "fas fa-globe", type: "Paiement global" },
         { name: "PayU", logo: "fas fa-university", type: "Paiement digital" },
-        { name: "PayPal", logo: "fab fa-paypal", type: "Portefeuille digital" },
         { name: "Apple Pay", logo: "fab fa-apple", type: "Paiement mobile" },
         { name: "Google Pay", logo: "fab fa-google", type: "Paiement Google" },
         { name: "AliPay", logo: "fas fa-mobile-alt", type: "Paiement chinois" },
@@ -238,32 +237,6 @@ export function ModernIntegrations() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Stats Section */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
-          {[
-            { value: "100+", label: t("Intégrations", "Integrations"), icon: "fas fa-plug" },
-            { value: "50+", label: t("Moyens de paiement", "Payment methods"), icon: "fas fa-credit-card" },
-            { value: "10+", label: t("Plateformes livraison", "Delivery platforms"), icon: "fas fa-truck" },
-            { value: "15+", label: t("Systèmes POS", "POS systems"), icon: "fas fa-cash-register" }
-          ].map((stat, index) => (
-            <div
-              key={index}
-              className="modern-card p-6 text-center group animate-fade-in-up"
-              style={{ animationDelay: `${index * 150}ms` }}
-            >
-              <div className="w-12 h-12 bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                <i className={`${stat.icon} text-white`}></i>
-              </div>
-              <div className="text-2xl md:text-3xl font-bold gradient-text-modern mb-1">
-                {stat.value}
-              </div>
-              <div className="text-[var(--text-secondary)] text-sm">
-                {stat.label}
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* CTA Section */}
