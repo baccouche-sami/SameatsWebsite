@@ -22,7 +22,7 @@ export function ModernHero() {
     { icon: "fas fa-globe", text: t("Site web professionnel", "Professional website") },
     { icon: "fas fa-mobile-alt", text: t("Applications mobiles", "Mobile apps") },
     { icon: "fas fa-chart-line", text: t("Back-office complet", "Complete back-office") },
-    { icon: "fas fa-percent", text: t("0% commission", "0% commission") }
+    { icon: "fas fa-percent", text: t("1 % HT en ligne seulement", "Only 1% online (excl. VAT)") }
   ];
 
   const stats = [
@@ -75,7 +75,7 @@ export function ModernHero() {
             <div className="inline-flex items-center px-3 sm:px-4 py-2 bg-[var(--surface)]/50 backdrop-blur-sm border border-[var(--border)] rounded-full mb-6 sm:mb-8">
               <div className="w-2 h-2 bg-[var(--success)] rounded-full mr-2 animate-pulse"></div>
               <span className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                {t("Solution complète sans commission", "Complete solution without commission")}
+                {t("0 % de commission sur les paiements sur place", "0% commission on in-store payments")}
               </span>
             </div>
 
@@ -88,7 +88,7 @@ export function ModernHero() {
                 {t("votre restaurant", "your restaurant")}
               </span>
               <span className="block text-[var(--text-primary)]">
-                {t("sans commission", "without commission")}
+                {t("sans intermédiaire", "without middlemen")}
               </span>
             </h1>
 

@@ -104,8 +104,8 @@ export function ModernFooter() {
               
               <p className="text-[var(--text-secondary)] mb-4 sm:mb-6 leading-relaxed max-w-md text-sm sm:text-base">
                 {t(
-                  "La solution complète pour digitaliser votre restaurant sans commission. Plus de 500 restaurants nous font confiance.",
-                  "The complete solution to digitize your restaurant without commission. Over 500 restaurants trust us."
+                  "La solution complète pour digitaliser votre restaurant et vendre en direct, sans intermédiaire.",
+                  "The complete solution to digitize your restaurant and sell directly, without middlemen."
                 )}
               </p>
 
