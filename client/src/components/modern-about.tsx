@@ -95,7 +95,7 @@ export function ModernAbout() {
                 {[
                   { value: "6+", label: t("Années d'expérience", "Years of experience"), icon: "fas fa-calendar-alt" },
                   { value: t("Mensuel", "Monthly"), label: t("Sans engagement", "No commitment"), icon: "fas fa-calendar-check" },
-                  { value: "iOS & Android", label: t("Apps à votre marque", "Your branded apps"), icon: "fas fa-mobile-alt" },
+                  { value: "Apps", label: t("iOS et Android à votre marque", "Branded iOS and Android"), icon: "fas fa-mobile-alt" },
                   { value: "Stripe", label: t("Paiement sécurisé", "Secure payment"), icon: "fas fa-lock" }
                 ].map((stat, index) => (
                   <div key={index} className="text-center">

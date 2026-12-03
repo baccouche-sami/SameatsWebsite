@@ -176,7 +176,7 @@ export function ModernClientGallery() {
           {[
             { value: "59 €", label: t("TTC par mois, dès", "Per month incl. VAT, from"), icon: "fas fa-tag" },
             { value: "0 %", label: t("Commission sur place", "Commission in store"), icon: "fas fa-percent" },
-            { value: "iOS & Android", label: t("Apps à votre marque", "Your branded apps"), icon: "fas fa-mobile-alt" },
+            { value: "Apps", label: t("iOS et Android à votre marque", "Branded iOS and Android"), icon: "fas fa-mobile-alt" },
             { value: "Stripe", label: t("Paiement sécurisé", "Secure payment"), icon: "fas fa-lock" }
           ].map((stat, index) => (
             <div
