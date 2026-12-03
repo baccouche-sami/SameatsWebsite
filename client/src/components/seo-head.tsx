@@ -115,8 +115,8 @@ export const generateOrganizationSchema = (language: string) => ({
   "@type": "Organization",
   "name": "SAMEATS",
   "description": language === 'fr' 
-    ? "Solution complète de commande en ligne pour restaurants sans commission"
-    : "Complete online ordering solution for restaurants without commission",
+    ? "Solution complète de commande en ligne en direct pour restaurants, sans intermédiaire"
+    : "Complete direct online ordering solution for restaurants, without middlemen",
   "url": "https://www.sameats.fr",
   "logo": "https://www.sameats.fr/logo.png",
   "contactPoint": {
@@ -159,11 +159,6 @@ export const generateProductSchema = (language: string) => ({
       "@type": "Organization",
       "name": "SAMEATS"
     }
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "reviewCount": "500"
   }
 });
 

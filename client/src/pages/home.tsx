@@ -20,12 +20,12 @@ export default function Home() {
           "SAMEATS - Complete online ordering solution for restaurants"
         )}
         description={t(
-          "Digitalisez votre restaurant avec SAMEATS : site web, applications mobiles et back-office. Abonnement dès 59 € TTC par mois, sans engagement. Plus de 500 restaurants nous font confiance.",
-          "Digitize your restaurant with SAMEATS: website, mobile apps and back-office. Subscription from €59 per month incl. VAT, no commitment. Over 500 restaurants trust us."
+          "Digitalisez votre restaurant avec SAMEATS : site web, applications mobiles et back-office. Abonnement dès 59 € TTC par mois, sans engagement, et 1 % HT seulement sur les commandes payées en ligne.",
+          "Digitize your restaurant with SAMEATS: website, mobile apps and back-office. Subscription from €59 per month incl. VAT, no commitment, and only 1% (excl. VAT) on orders paid online."
         )}
         keywords={t(
-          "restaurant en ligne, commande restaurant, site web restaurant, application restaurant, digitalisation restaurant, sans commission",
-          "restaurant online, restaurant ordering, restaurant website, restaurant app, restaurant digitization, no commission"
+          "restaurant en ligne, commande restaurant, site web restaurant, application restaurant, digitalisation restaurant, commande en direct",
+          "restaurant online, restaurant ordering, restaurant website, restaurant app, restaurant digitization, direct ordering"
         )}
         structuredData={generateOrganizationSchema(language)}
       />
