@@ -22,6 +22,10 @@ const rows: [string, string][] = [
     "Identité professionnelle, rôles, établissements et actions de gestion. Les imprimantes configurées reçoivent les informations des tickets.",
   ],
   [
+    "Notifications push",
+    "Si vous les autorisez : jeton de notification de l’appareil et plateforme (iOS ou Android). Application client : suivi des commandes et, si vous les acceptez, offres du restaurant. SAMEATS Manager : alerte de l’équipe à chaque nouvelle commande (numéro, mode de retrait, montant, nombre d’articles), sans le nom ni les coordonnées du client.",
+  ],
+  [
     "Fonctionnement et sécurité",
     "Sessions, journaux techniques et données de connexion nécessaires à la sécurité et à la prévention de la fraude.",
   ],
@@ -32,6 +36,7 @@ const retention: [string, string][] = [
   ["Prospection et préférences", "3 ans après le dernier contact ; la preuve du consentement est conservée pendant la même durée."],
   ["Pièces comptables et factures", "10 ans (obligation légale), sous forme anonymisée lorsque c’est possible."],
   ["Journaux d’envoi d’emails", "90 jours."],
+  ["Jetons de notification push", "Manager : jusqu’à la déconnexion de l’appareil, ou dès que le service de notification le signale comme invalide. Client : jusqu’à la suppression du compte."],
   ["Journaux techniques et de sécurité", "12 mois au plus."],
   ["Sauvegardes chiffrées", "30 jours sur le serveur, 12 mois au plus hors serveur, par rotation automatique."],
 ];
@@ -63,6 +68,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Politique de confidentialité"
+      updated="10 décembre 2026"
       description="Comment SAMEATS et les restaurants utilisent vos données personnelles sur les sites et applications de commande SAMEATS et SAMEATS Manager."
     >
       <p>
@@ -123,11 +129,12 @@ export default function PrivacyPage() {
             <><strong>Brevo</strong> (Sendinblue SAS, France) : envoi des emails et SMS liés aux commandes et au compte.</>,
             <><strong>IGN — Géoplateforme</strong> (France) : recherche d’adresse, via le serveur SAMEATS.</>,
             <><strong>Vercel</strong> (Vercel Inc., États-Unis) : hébergement du site vitrine www.sameats.fr uniquement.</>,
-            <><strong>Apple et Google</strong> : distribution des applications et, si vous les utilisez, Apple Pay et Google Pay.</>,
+            <><strong>Expo</strong> (650 Industries Inc., États-Unis) : acheminement des notifications push des applications (jeton de l’appareil et contenu de la notification).</>,
+            <><strong>Apple et Google</strong> : distribution des applications, remise des notifications push (Apple Push Notification service, Firebase Cloud Messaging) et, si vous les utilisez, Apple Pay et Google Pay.</>,
           ]}
         />
         <p>
-          Lorsque des données sont transférées hors de l’Union européenne (Stripe, Vercel, Apple, Google), le transfert
+          Lorsque des données sont transférées hors de l’Union européenne (Stripe, Vercel, Expo, Apple, Google), le transfert
           est encadré par le cadre de protection des données UE–États-Unis ou par les clauses contractuelles types de
           la Commission européenne. Vos données ne sont jamais vendues.
         </p>
@@ -158,7 +165,7 @@ export default function PrivacyPage() {
             "Localisation : facultative, uniquement pour proposer une adresse de livraison ; la saisie manuelle reste possible.",
             "Caméra (iOS) : uniquement si vous choisissez de scanner une carte bancaire au paiement.",
             "Bluetooth et réseau local (Manager) : uniquement pour les imprimantes de tickets configurées.",
-            "Notifications : suivi des commandes, désactivables dans les réglages de l’appareil.",
+            "Notifications : suivi des commandes (application client) et alerte des nouvelles commandes (Manager), désactivables à tout moment dans les réglages de l’appareil.",
           ]}
         />
       </Section>
